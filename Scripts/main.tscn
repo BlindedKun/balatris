@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://da1vx7n1korwb"]
 
-[ext_resource type="Texture2D" uid="uid://bmmwkncbtm5lo" path="res://Assets/tetrominoes.png" id="1_m8x5s"]
+[ext_resource type="TileSet" uid="uid://mkyjbia5aomw" path="res://Assets/tileset.tres" id="1_m8x5s"]
 
 [sub_resource type="GDScript" id="GDScript_nhyy2"]
 script/source = "extends Node2D
@@ -64,7 +64,7 @@ const START_POSITION: Vector2i = Vector2i(5, 1)
 const movement_directions:Array[Vector2i] = [Vector2i.LEFT, Vector2i.DOWN, Vector2i.RIGHT]
 var current_position: Vector2i
 var fall_timer: float = 0
-var fall_interval: float = 1
+var fall_interval: float = 0.25
 var fast_fall_multiplier: float = 10.0
 
 var current_tetromino_type: Array
@@ -86,6 +86,8 @@ func start_new_game() -> void:
 	current_tetromino_type = choose_tetromino()
 	piece_atlas = Vector2i(all_tetrominoes.find(current_tetromino_type), 0)
 	initialize_tetromino()
+	print(\"spawn: \", piece_atlas, \" \", current_position, \" \", active_layer.tile_set)
+	print(\"cell source: \", active_layer.get_cell_source_id(current_position + active_tetromino[0]))
 	
 func _physics_process(delta: float) -> void:
 	var move_direction = Vector2i.ZERO
@@ -156,27 +158,13 @@ func is_within_bounds(pos:Vector2i) -> bool:
 	
 "
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ny2p8"]
-texture = ExtResource("1_m8x5s")
-texture_region_size = Vector2i(32, 32)
-0:0/0 = 0
-1:0/0 = 0
-2:0/0 = 0
-3:0/0 = 0
-4:0/0 = 0
-5:0/0 = 0
-6:0/0 = 0
-7:0/0 = 0
-
-[sub_resource type="TileSet" id="TileSet_bhunq"]
-tile_size = Vector2i(32, 32)
-sources/0 = SubResource("TileSetAtlasSource_ny2p8")
-
 [node name="Node2D" type="Node2D" unique_id=2084877460]
+position = Vector2(144, 2)
 script = SubResource("GDScript_nhyy2")
 
 [node name="Board" type="TileMapLayer" parent="." unique_id=1510718787]
 tile_map_data = PackedByteArray("AAAAAAAAAAAHAAAAAAAAAAEAAAAHAAAAAAAAAAIAAAAHAAAAAAAAAAMAAAAHAAAAAAAAAAQAAAAHAAAAAAAAAAUAAAAHAAAAAAAAAAYAAAAHAAAAAAAAAAcAAAAHAAAAAAAAAAgAAAAHAAAAAAAAAAkAAAAHAAAAAAAAAAoAAAAHAAAAAAAAAAsAAAAHAAAAAAAAAAwAAAAHAAAAAAAAAA0AAAAHAAAAAAAAAA4AAAAHAAAAAAAAAA8AAAAHAAAAAAAAABAAAAAHAAAAAAAAABEAAAAHAAAAAAAAABIAAAAHAAAAAAAAABMAAAAHAAAAAAAAABQAAAAHAAAAAAAAABUAAAAHAAAAAAABAAAAAAAHAAAAAAABABUAAAAHAAAAAAACAAAAAAAHAAAAAAACABUAAAAHAAAAAAADAAAAAAAHAAAAAAADABUAAAAHAAAAAAAEAAAAAAAHAAAAAAAEABUAAAAHAAAAAAAFAAAAAAAHAAAAAAAFABUAAAAHAAAAAAAGAAAAAAAHAAAAAAAGABUAAAAHAAAAAAAHAAAAAAAHAAAAAAAHABUAAAAHAAAAAAAIAAAAAAAHAAAAAAAIABUAAAAHAAAAAAAJAAAAAAAHAAAAAAAJABUAAAAHAAAAAAAKAAAAAAAHAAAAAAAKABUAAAAHAAAAAAALAAAAAAAHAAAAAAALAAEAAAAHAAAAAAALAAIAAAAHAAAAAAALAAMAAAAHAAAAAAALAAQAAAAHAAAAAAALAAUAAAAHAAAAAAALAAYAAAAHAAAAAAALAAcAAAAHAAAAAAALAAgAAAAHAAAAAAALAAkAAAAHAAAAAAALAAoAAAAHAAAAAAALAAsAAAAHAAAAAAALAAwAAAAHAAAAAAALAA0AAAAHAAAAAAALAA4AAAAHAAAAAAALAA8AAAAHAAAAAAALABAAAAAHAAAAAAALABEAAAAHAAAAAAALABIAAAAHAAAAAAALABMAAAAHAAAAAAALABQAAAAHAAAAAAALABUAAAAHAAAAAAA=")
-tile_set = SubResource("TileSet_bhunq")
+tile_set = ExtResource("1_m8x5s")
 
 [node name="Active" type="TileMapLayer" parent="." unique_id=1994006954]
+tile_set = ExtResource("1_m8x5s")
