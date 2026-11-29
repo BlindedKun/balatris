@@ -142,7 +142,34 @@ func rotate_tetromino() -> void:
 		rotation_index = (rotation_index - 1) % 4
 		active_tetromino = current_tetromino_type[rotation_index]
 		render_tetromino(active_tetromino, current_position, piece_atlas)
+
+func move_tetromino(direction: Vector2i) -> void:
+	if is_valid_move(direction):
+		clear_tetromino()
+		current_position += direction
+		render_tetromino(active_tetromino, current_position, piece_atlas)
+
+func is_valid_move(new_position: Vector2i) -> bool:
+	for block in active_tetromino:
+		if not is_within_bounds(current_position + block + new_position):
+			return false
+	return true
+
+func is_valid_rotation() -> bool:
+	var next_rotation = (rotation_index + 1) % 4
+	var rotated_tetromino = current_tetromino_type[next_rotation]
 	
+	for block in rotated_tetromino:
+		if not is_within_bounds(current_position + block):
+			return false
+	return true
+
+func is_within_bounds(pos: Vector2i) -> bool:
+	if pos.x < 0 or pos.x >=COLS + 1 or pos.y < 0 or pos.y >= ROWS + 1:
+		return false
+	
+	var tile_id=board_layer.get_cell_source_id(pos)
+	return tile_id == -1
 "
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ny2p8"]
