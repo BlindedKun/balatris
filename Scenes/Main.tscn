@@ -21,6 +21,6 @@ offset_top = -600.0
 offset_right = 150.0
 grow_horizontal = 2
 grow_vertical = 0
-color = Color(0.12195674, 0.008347178, 0.18443584, 1)
+color = Color(0, 0.07893328, 0.16159602, 1)
 
 [node name="GridLines" type="Node2D" parent="GameArea" unique_id=947428159]
