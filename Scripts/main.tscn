@@ -155,6 +155,7 @@ func move_tetromino(direction: Vector2i) -> void:
 	else:
 		if direction == Vector2i.DOWN:
 			land_tetromino()
+			check_rows()
 			current_tetromino_type = next_tetromino_type
 			piece_atlas = next_piece_atlas
 			next_tetromino_type = choose_tetromino()
@@ -189,11 +190,11 @@ func shift_rows(row) -> void:
 	var atlas: Vector2i
 	for i in range(row, 1, -1):
 		for j in range(COLS):
-			atlas = board_layer.get_cell_atlas_coords(Vector2i(j + 1, j - 1))
+			atlas = board_layer.get_cell_atlas_coords(Vector2i(j + 1, i - 1))
 			if atlas == Vector2i(-1, -1):
 				board_layer.erase_cell(Vector2i(j + 1, i))
 			else:
-				board_layer.set_cell(Vector2i(j + 1, 1), tile_id, atlas)
+				board_layer.set_cell(Vector2i(j + 1, i), tile_id, atlas)
 	
 func is_valid_move(new_position: Vector2i) -> bool:
 	for block in active_tetromino:
