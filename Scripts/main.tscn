@@ -172,11 +172,35 @@ func clear_next_tetromino_preview() -> void:
 		for j in range(2,6):
 			active_layer.erase_cell(Vector2i(i,j))
 
+
+func check_rows() -> void:
+	var row: int = ROWS
+	while row > 0:
+		var cells_filled: int = 0
+		for i in range(COLS):
+			if not is_within_bounds(Vector2i(i + 1, row)):
+				cells_filled += 1
+		if cells_filled == COLS:
+			shift_rows(row)
+		else:
+			row -= 1
+
+func shift_rows(row) -> void:
+	var atlas: Vector2i
+	for i in range(row, 1, -1):
+		for j in range(COLS):
+			atlas = board_layer.get_cell_atlas_coords(Vector2i(j + 1, j - 1))
+			if atlas == Vector2i(-1, -1):
+				board_layer.erase_cell(Vector2i(j + 1, i))
+			else:
+				board_layer.set_cell(Vector2i(j + 1, 1), tile_id, atlas)
+	
 func is_valid_move(new_position: Vector2i) -> bool:
 	for block in active_tetromino:
 		if not is_within_bounds(current_position + block + new_position):
 			return false
 	return true
+
 
 func is_valid_rotation() -> bool:
 	var next_rotation = (rotation_index + 1) % 4
