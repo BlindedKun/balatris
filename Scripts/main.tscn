@@ -74,7 +74,7 @@ var active_tetromino: Array = []
 
 var tile_id: int = 0
 var piece_atlas:Vector2i
-var next_place_atlas:Vector2i
+var next_piece_atlas:Vector2i
 
 
 @onready var board_layer: TileMapLayer = $Board
@@ -129,7 +129,8 @@ func initialize_tetromino() -> void:
 	current_position = START_POSITION
 	active_tetromino = current_tetromino_type[rotation_index]
 	render_tetromino(active_tetromino, current_position, piece_atlas)
-	render_tetromino(next_tetromino_type[0], Vector2i(15, 2), piece_atlas)
+	render_tetromino(next_tetromino_type[0], Vector2i(15, 2), next_piece_atlas)
+
 	
 func render_tetromino(tetromino: Array, position: Vector2i, atlas:Vector2i) -> void:
 	for block in tetromino:
@@ -151,6 +152,25 @@ func move_tetromino(direction: Vector2i) -> void:
 		clear_tetromino()
 		current_position += direction
 		render_tetromino(active_tetromino, current_position, piece_atlas)
+	else:
+		if direction == Vector2i.DOWN:
+			land_tetromino()
+			current_tetromino_type = next_tetromino_type
+			piece_atlas = next_piece_atlas
+			next_tetromino_type = choose_tetromino()
+			next_piece_atlas = Vector2i(all_tetrominoes.find(next_tetromino_type), 0)
+			clear_next_tetromino_preview()
+			initialize_tetromino()
+
+func land_tetromino() -> void:
+	for i in active_tetromino:
+		active_layer.erase_cell(current_position + i)
+		board_layer.set_cell(current_position + i, tile_id, piece_atlas)
+
+func clear_next_tetromino_preview() -> void:
+	for i in range(14,19):
+		for j in range(2,6):
+			active_layer.erase_cell(Vector2i(i,j))
 
 func is_valid_move(new_position: Vector2i) -> bool:
 	for block in active_tetromino:
