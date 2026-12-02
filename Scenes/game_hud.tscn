@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://c36et2pay8pfd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bhunq"]
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.59711105, 6.035596e-05, 0.49677813, 1)
+
+[node name="GameHUD" type="CanvasLayer" unique_id=199949625]
+
+[node name="Panel" type="Panel" parent="." unique_id=1886836910]
+custom_minimum_size = Vector2(200, 150)
+offset_left = 420.0
+offset_top = 150.0
+offset_right = 620.0
+offset_bottom = 300.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_bhunq")
+
+[node name="Label" type="Label" parent="." unique_id=409148019]
+offset_left = 428.0
+offset_top = 104.0
+offset_right = 501.0
+offset_bottom = 149.0
+theme_override_font_sizes/font_size = 32
+text = "6769"
+
+[node name="ScoreLabel" type="Label" parent="." unique_id=114457057]
+offset_left = 438.0
+offset_top = 298.0
+offset_right = 613.0
+offset_bottom = 343.0
+theme_override_font_sizes/font_size = 32
+text = "scoreboard"
+
+[node name="GameOverLabel" type="Label" parent="." unique_id=1158373562]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -34.0
+offset_top = -18.0
+offset_right = 145.0
+offset_bottom = 27.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "bum"
