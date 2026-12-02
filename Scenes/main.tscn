@@ -90,7 +90,7 @@ func _ready() -> void:
 
 func start_new_game() -> void:
 	score = 0
-	$GameHUD/GameOverLabel.visible = false #makes the gameover screen invisible till well the game is over
+	
 	is_game_running = true
 	clear_tetromino()
 	clear_board()
@@ -243,13 +243,12 @@ func is_within_bounds(pos: Vector2i) -> bool:
 	var tile_id=board_layer.get_cell_source_id(pos)
 	return tile_id == -1
 
-
 func is_game_over() -> void:
 	for i in active_tetromino:
 		if not is_within_bounds(i + current_position):
 			land_tetromino()
-			$GameHUD/GameOverLabel.visible = true
 			is_game_running = false
+
 "
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ny2p8"]
