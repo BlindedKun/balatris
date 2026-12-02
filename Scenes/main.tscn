@@ -248,7 +248,7 @@ func is_game_over() -> void:
 		if not is_within_bounds(i + current_position):
 			land_tetromino()
 			is_game_running = false
-
+			LevelTransition.change_scene_to_file(\"res://Scenes/game_over.tscn\")
 "
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ny2p8"]

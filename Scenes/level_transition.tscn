@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://c0txhl0qgr4bu"]
+
+[ext_resource type="Script" uid="uid://bip1pmkb880f2" path="res://Scripts/level_transition.gd" id="1_30st1"]
+
+[sub_resource type="Theme" id="Theme_bhunq"]
+
+[node name="LevelTransition" type="CanvasLayer" unique_id=143145812]
+process_mode = 3
+script = ExtResource("1_30st1")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=158264421]
+offset_right = 650.0
+offset_bottom = 704.0
+theme = SubResource("Theme_bhunq")
+color = Color(0, 0, 0, 0)
