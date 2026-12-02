@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://da1vx7n1korwb"]
 
-[ext_resource type="Texture2D" uid="uid://bmmwkncbtm5lo" path="res://Assets/tetrominoes.png" id="1_m8x5s"]
+[ext_resource type="PackedScene" uid="uid://c36et2pay8pfd" path="res://Scenes/game_hud.tscn" id="1_bo1nx"]
+[ext_resource type="Texture2D" uid="uid://bmmwkncbtm5lo" path="res://Assets/tetrominoes.png" id="2_8gbba"]
 
 [sub_resource type="GDScript" id="GDScript_nhyy2"]
 script/source = "extends Node2D
@@ -72,6 +73,9 @@ var next_tetromino_type: Array
 var rotation_index: int = 0
 var active_tetromino: Array = []
 
+#score system huzzah
+var score: int
+const CLEAR_REWARD: int = 150 
 var tile_id: int = 0
 var piece_atlas:Vector2i
 var next_piece_atlas:Vector2i
@@ -84,6 +88,7 @@ func _ready() -> void:
 	start_new_game()
 
 func start_new_game() -> void:
+	score = 0
 	current_tetromino_type = choose_tetromino()
 	piece_atlas = Vector2i(all_tetrominoes.find(current_tetromino_type), 0)
 	next_tetromino_type = choose_tetromino()
@@ -129,7 +134,7 @@ func initialize_tetromino() -> void:
 	current_position = START_POSITION
 	active_tetromino = current_tetromino_type[rotation_index]
 	render_tetromino(active_tetromino, current_position, piece_atlas)
-	render_tetromino(next_tetromino_type[0], Vector2i(15, 2), next_piece_atlas)
+	render_tetromino(next_tetromino_type[0], Vector2i(15, 6), next_piece_atlas)
 
 	
 func render_tetromino(tetromino: Array, position: Vector2i, atlas:Vector2i) -> void:
@@ -170,7 +175,7 @@ func land_tetromino() -> void:
 
 func clear_next_tetromino_preview() -> void:
 	for i in range(14,19):
-		for j in range(2,6):
+		for j in range(6,10):
 			active_layer.erase_cell(Vector2i(i,j))
 
 
@@ -183,6 +188,8 @@ func check_rows() -> void:
 				cells_filled += 1
 		if cells_filled == COLS:
 			shift_rows(row)
+			score += CLEAR_REWARD #score system still
+			$GameHUD/ScoreLabel.text = \"Score:\"+str(score)
 		else:
 			row -= 1
 
@@ -221,7 +228,7 @@ func is_within_bounds(pos: Vector2i) -> bool:
 "
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ny2p8"]
-texture = ExtResource("1_m8x5s")
+texture = ExtResource("2_8gbba")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 1:0/0 = 0
@@ -237,7 +244,7 @@ tile_size = Vector2i(32, 32)
 sources/0 = SubResource("TileSetAtlasSource_ny2p8")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_m8x5s"]
-texture = ExtResource("1_m8x5s")
+texture = ExtResource("2_8gbba")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 1:0/0 = 0
@@ -254,6 +261,8 @@ sources/0 = SubResource("TileSetAtlasSource_m8x5s")
 
 [node name="Node2D" type="Node2D" unique_id=2084877460]
 script = SubResource("GDScript_nhyy2")
+
+[node name="GameHUD" parent="." unique_id=199949625 instance=ExtResource("1_bo1nx")]
 
 [node name="Board" type="TileMapLayer" parent="." unique_id=1510718787]
 tile_map_data = PackedByteArray("AAAAAAAAAAAHAAAAAAAAAAEAAAAHAAAAAAAAAAIAAAAHAAAAAAAAAAMAAAAHAAAAAAAAAAQAAAAHAAAAAAAAAAUAAAAHAAAAAAAAAAYAAAAHAAAAAAAAAAcAAAAHAAAAAAAAAAgAAAAHAAAAAAAAAAkAAAAHAAAAAAAAAAoAAAAHAAAAAAAAAAsAAAAHAAAAAAAAAAwAAAAHAAAAAAAAAA0AAAAHAAAAAAAAAA4AAAAHAAAAAAAAAA8AAAAHAAAAAAAAABAAAAAHAAAAAAAAABEAAAAHAAAAAAAAABIAAAAHAAAAAAAAABMAAAAHAAAAAAAAABQAAAAHAAAAAAAAABUAAAAHAAAAAAABAAAAAAAHAAAAAAABABUAAAAHAAAAAAACAAAAAAAHAAAAAAACABUAAAAHAAAAAAADAAAAAAAHAAAAAAADABUAAAAHAAAAAAAEAAAAAAAHAAAAAAAEABUAAAAHAAAAAAAFAAAAAAAHAAAAAAAFABUAAAAHAAAAAAAGAAAAAAAHAAAAAAAGABUAAAAHAAAAAAAHAAAAAAAHAAAAAAAHABUAAAAHAAAAAAAIAAAAAAAHAAAAAAAIABUAAAAHAAAAAAAJAAAAAAAHAAAAAAAJABUAAAAHAAAAAAAKAAAAAAAHAAAAAAAKABUAAAAHAAAAAAALAAAAAAAHAAAAAAALAAEAAAAHAAAAAAALAAIAAAAHAAAAAAALAAMAAAAHAAAAAAALAAQAAAAHAAAAAAALAAUAAAAHAAAAAAALAAYAAAAHAAAAAAALAAcAAAAHAAAAAAALAAgAAAAHAAAAAAALAAkAAAAHAAAAAAALAAoAAAAHAAAAAAALAAsAAAAHAAAAAAALAAwAAAAHAAAAAAALAA0AAAAHAAAAAAALAA4AAAAHAAAAAAALAA8AAAAHAAAAAAALABAAAAAHAAAAAAALABEAAAAHAAAAAAALABIAAAAHAAAAAAALABMAAAAHAAAAAAALABQAAAAHAAAAAAALABUAAAAHAAAAAAA=")

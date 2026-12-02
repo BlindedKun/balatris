@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c36et2pay8pfd"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bhunq"]
+bg_color = Color(0.3372549, 0.3372549, 0.3372549, 0)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
@@ -34,15 +35,16 @@ theme_override_font_sizes/font_size = 32
 text = "scoreboard"
 
 [node name="GameOverLabel" type="Label" parent="." unique_id=1158373562]
+visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -34.0
-offset_top = -18.0
-offset_right = 145.0
-offset_bottom = 27.0
+offset_left = -171.0
+offset_top = -47.0
+offset_right = 8.0
+offset_bottom = -2.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 32
