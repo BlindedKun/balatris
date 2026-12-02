@@ -76,6 +76,7 @@ var active_tetromino: Array = []
 #score system huzzah
 var score: int
 const CLEAR_REWARD: int = 150 
+var is_game_running: bool
 var tile_id: int = 0
 var piece_atlas:Vector2i
 var next_piece_atlas:Vector2i
@@ -89,6 +90,11 @@ func _ready() -> void:
 
 func start_new_game() -> void:
 	score = 0
+	$GameHUD/GameOverLabel.visible = false #makes the gameover screen invisible till well the game is over
+	is_game_running = true
+	clear_tetromino()
+	clear_board()
+	clear_next_tetromino_preview()
 	current_tetromino_type = choose_tetromino()
 	piece_atlas = Vector2i(all_tetrominoes.find(current_tetromino_type), 0)
 	next_tetromino_type = choose_tetromino()
@@ -96,27 +102,28 @@ func start_new_game() -> void:
 	initialize_tetromino()
 
 func _physics_process(delta: float) -> void:
-	var move_direction = Vector2i.ZERO
-	
-	if Input.is_action_just_pressed(\"ui_left\"):
-		move_direction = Vector2i.LEFT
-	elif Input.is_action_just_pressed(\"ui_right\"):
-		move_direction = Vector2i.RIGHT
-	
-	if move_direction != Vector2i.ZERO:
-		move_tetromino(move_direction)
-	
-	if Input.is_action_just_pressed(\"ui_up\"):
-		rotate_tetromino()
-	
-	var current_fall_interval = fall_interval
-	if Input.is_action_pressed(\"ui_down\"):
-		current_fall_interval /= fast_fall_multiplier
+	if is_game_running:
+		var move_direction = Vector2i.ZERO
+		
+		if Input.is_action_just_pressed(\"ui_left\"):
+			move_direction = Vector2i.LEFT
+		elif Input.is_action_just_pressed(\"ui_right\"):
+			move_direction = Vector2i.RIGHT
+		
+		if move_direction != Vector2i.ZERO:
+			move_tetromino(move_direction)
+		
+		if Input.is_action_just_pressed(\"ui_up\"):
+			rotate_tetromino()
+		
+		var current_fall_interval = fall_interval
+		if Input.is_action_pressed(\"ui_down\"):
+			current_fall_interval /= fast_fall_multiplier
 
-	fall_timer += delta
-	if fall_timer >= current_fall_interval:
-		move_tetromino(Vector2i.DOWN)
-		fall_timer = 0
+		fall_timer += delta
+		if fall_timer >= current_fall_interval:
+			move_tetromino(Vector2i.DOWN)
+			fall_timer = 0
 	
 func choose_tetromino() -> Array:
 	var selected_tetromino: Array
@@ -167,6 +174,7 @@ func move_tetromino(direction: Vector2i) -> void:
 			next_piece_atlas = Vector2i(all_tetrominoes.find(next_tetromino_type), 0)
 			clear_next_tetromino_preview()
 			initialize_tetromino()
+			is_game_over()
 
 func land_tetromino() -> void:
 	for i in active_tetromino:
@@ -202,7 +210,12 @@ func shift_rows(row) -> void:
 				board_layer.erase_cell(Vector2i(j + 1, i))
 			else:
 				board_layer.set_cell(Vector2i(j + 1, i), tile_id, atlas)
-	
+
+func clear_board() -> void: #clear board func. for starting new games
+	for i in range(ROWS):
+		for j in range(COLS):
+			board_layer.erase_cell(Vector2i(j + 1, i + 1))
+
 func is_valid_move(new_position: Vector2i) -> bool:
 	for block in active_tetromino:
 		if not is_within_bounds(current_position + block + new_position):
@@ -219,12 +232,24 @@ func is_valid_rotation() -> bool:
 			return false
 	return true
 
+
+
 func is_within_bounds(pos: Vector2i) -> bool:
 	if pos.x < 0 or pos.x >=COLS + 1 or pos.y < 0 or pos.y >= ROWS + 1:
 		return false
 	
+	
+	
 	var tile_id=board_layer.get_cell_source_id(pos)
 	return tile_id == -1
+
+
+func is_game_over() -> void:
+	for i in active_tetromino:
+		if not is_within_bounds(i + current_position):
+			land_tetromino()
+			$GameHUD/GameOverLabel.visible = true
+			is_game_running = false
 "
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ny2p8"]
