@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://c36et2pay8pfd" path="res://Scenes/game_hud.tscn" id="1_bo1nx"]
 [ext_resource type="Texture2D" uid="uid://bmmwkncbtm5lo" path="res://Assets/tetrominoes.png" id="2_8gbba"]
+[ext_resource type="PackedScene" uid="uid://o76qj8ip54cu" path="res://Scenes/game_over.tscn" id="3_8gbba"]
 
 [sub_resource type="GDScript" id="GDScript_nhyy2"]
 script/source = "extends Node2D
@@ -64,7 +65,7 @@ const ROWS: int = 20
 const START_POSITION: Vector2i = Vector2i(5, 1)
 const movement_directions:Array[Vector2i] = [Vector2i.LEFT, Vector2i.DOWN, Vector2i.RIGHT]
 var current_position: Vector2i
-var fall_timer: float = 0
+var fall_timer: float = 1
 var fall_interval: float = 1
 var fast_fall_multiplier: float = 10.0
 
@@ -155,7 +156,7 @@ func clear_tetromino() -> void:
 func rotate_tetromino() -> void:
 	if is_valid_rotation():
 		clear_tetromino()
-		rotation_index = (rotation_index - 1) % 4
+		rotation_index = (rotation_index + 1) % 4
 		active_tetromino = current_tetromino_type[rotation_index]
 		render_tetromino(active_tetromino, current_position, piece_atlas)
 
@@ -210,6 +211,8 @@ func shift_rows(row) -> void:
 				board_layer.erase_cell(Vector2i(j + 1, i))
 			else:
 				board_layer.set_cell(Vector2i(j + 1, i), tile_id, atlas)
+	for j in range(COLS):
+		board_layer.erase_cell(Vector2i(j + 1, 1))
 
 func clear_board() -> void: #clear board func. for starting new games
 	for i in range(ROWS):
@@ -224,7 +227,7 @@ func is_valid_move(new_position: Vector2i) -> bool:
 
 
 func is_valid_rotation() -> bool:
-	var next_rotation = (rotation_index + 1) % 4
+	var next_rotation = (rotation_index - 1) % 4
 	var rotated_tetromino = current_tetromino_type[next_rotation]
 	
 	for block in rotated_tetromino:
@@ -243,12 +246,14 @@ func is_within_bounds(pos: Vector2i) -> bool:
 	var tile_id=board_layer.get_cell_source_id(pos)
 	return tile_id == -1
 
+
 func is_game_over() -> void:
-	for i in active_tetromino:
-		if not is_within_bounds(i + current_position):
+	for block in active_tetromino:
+		if not is_within_bounds(current_position + block):
 			land_tetromino()
 			is_game_running = false
-			LevelTransition.change_scene_to(\"res://Scenes/game_over.tscn\")
+			%GameOver.game_over()
+			return  # stop after triggering once
 "
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ny2p8"]
@@ -284,7 +289,11 @@ tile_size = Vector2i(32, 32)
 sources/0 = SubResource("TileSetAtlasSource_m8x5s")
 
 [node name="Node2D" type="Node2D" unique_id=2084877460]
+process_mode = 3
 script = SubResource("GDScript_nhyy2")
+
+[node name="GameOver" parent="." unique_id=890174048 instance=ExtResource("3_8gbba")]
+unique_name_in_owner = true
 
 [node name="GameHUD" parent="." unique_id=199949625 instance=ExtResource("1_bo1nx")]
 
