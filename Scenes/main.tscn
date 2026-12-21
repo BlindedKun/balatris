@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://c36et2pay8pfd" path="res://Scenes/game_hud.tscn" id="1_bo1nx"]
 [ext_resource type="Texture2D" uid="uid://bmmwkncbtm5lo" path="res://Assets/tetrominoes.png" id="2_8gbba"]
 [ext_resource type="PackedScene" uid="uid://o76qj8ip54cu" path="res://Scenes/game_over.tscn" id="3_8gbba"]
+[ext_resource type="PackedScene" uid="uid://uckq5w2qgfvu" path="res://Scenes/pause.tscn" id="4_jjvhh"]
 
 [sub_resource type="GDScript" id="GDScript_nhyy2"]
 script/source = "extends Node2D
@@ -93,6 +94,8 @@ func _ready() -> void:
 	start_new_game()
 
 func start_new_game() -> void:
+	$Pause.hide()
+	get_tree().paused = false
 	score = 0
 	
 	is_game_running = true
@@ -106,6 +109,7 @@ func start_new_game() -> void:
 	initialize_tetromino()
 
 func _physics_process(delta: float) -> void:
+	pause()
 	if is_game_running:
 		var move_direction = Vector2i.ZERO
 		
@@ -207,7 +211,7 @@ func check_rows() -> void:
 		Score_reached()
 
 func Score_reached():
-	if score >= arr[Global.Level] and is_inside_tree():
+	if score >= arr[Global.level] and is_inside_tree():
 		get_tree().change_scene_to_file.call_deferred(\"res://Scenes/win_screen.tscn\")
 
 func shift_rows(row) -> void:
@@ -254,6 +258,10 @@ func is_within_bounds(pos: Vector2i) -> bool:
 	var tile_id=board_layer.get_cell_source_id(pos)
 	return tile_id == -1
 
+func pause():
+	if Input.is_action_just_pressed(\"Pause\"):
+		get_tree().paused = true
+		$Pause.show()
 
 
 func is_game_over() -> void:
@@ -298,7 +306,6 @@ tile_size = Vector2i(32, 32)
 sources/0 = SubResource("TileSetAtlasSource_m8x5s")
 
 [node name="Node2D" type="Node2D" unique_id=2084877460]
-process_mode = 3
 script = SubResource("GDScript_nhyy2")
 
 [node name="GameOver" parent="." unique_id=890174048 instance=ExtResource("3_8gbba")]
@@ -312,3 +319,5 @@ tile_set = SubResource("TileSet_bhunq")
 
 [node name="Active" type="TileMapLayer" parent="." unique_id=1994006954]
 tile_set = SubResource("TileSet_m8x5s")
+
+[node name="Pause" parent="." unique_id=505207902 instance=ExtResource("4_jjvhh")]

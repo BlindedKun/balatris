@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://uckq5w2qgfvu"]
+
+[ext_resource type="Texture2D" uid="uid://djksug1a1xjx3" path="res://Assets/Large Buttons/Large Buttons/Continue Button.png" id="1_0pswh"]
+[ext_resource type="Texture2D" uid="uid://qc5n1d4x7lr0" path="res://Assets/Large Buttons/Colored Large Buttons/Continue  col_Button.png" id="2_54e2h"]
+[ext_resource type="Script" uid="uid://ca3finjjv0l5o" path="res://Scripts/continue.gd" id="3_54e2h"]
+[ext_resource type="Texture2D" uid="uid://rt40bsg56wgq" path="res://Assets/Large Buttons/Large Buttons/Menu Button.png" id="3_vfiib"]
+[ext_resource type="Texture2D" uid="uid://crhqaf303m5lm" path="res://Assets/Large Buttons/Colored Large Buttons/Menu  col_Button.png" id="4_qoltt"]
+[ext_resource type="Script" uid="uid://bnhd1txk3u6si" path="res://Scripts/menu.gd" id="5_2vhw8"]
+[ext_resource type="Texture2D" uid="uid://b6i1gfnih7blw" path="res://Assets/Large Buttons/Large Buttons/Settings Button.png" id="6_r7l8j"]
+[ext_resource type="Texture2D" uid="uid://hfiyvfw32js5" path="res://Assets/Large Buttons/Colored Large Buttons/Settings  col_Button.png" id="7_o8a8b"]
+[ext_resource type="PackedScene" uid="uid://cs5uwvy2idrh0" path="res://Scenes/settings.tscn" id="9_vfiib"]
+
+[node name="Pause" type="CanvasLayer" unique_id=505207902]
+process_mode = 2
+
+[node name="Panel" type="Panel" parent="." unique_id=1143043210]
+offset_right = 648.0
+offset_bottom = 565.0
+
+[node name="Continue" type="TextureButton" parent="." unique_id=626121405]
+offset_left = 167.0
+offset_top = 73.0
+offset_right = 412.0
+offset_bottom = 209.0
+texture_normal = ExtResource("1_0pswh")
+texture_pressed = ExtResource("2_54e2h")
+texture_hover = ExtResource("2_54e2h")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("3_54e2h")
+
+[node name="Start Menu" type="TextureButton" parent="." unique_id=929539691]
+offset_left = 179.0
+offset_top = 178.0
+offset_right = 410.0
+offset_bottom = 322.0
+texture_normal = ExtResource("3_vfiib")
+texture_pressed = ExtResource("4_qoltt")
+texture_hover = ExtResource("4_qoltt")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("5_2vhw8")
+
+[node name="SettingsButton" type="TextureButton" parent="." unique_id=1142881662]
+offset_left = 180.0
+offset_top = 307.0
+offset_right = 413.0
+offset_bottom = 412.0
+texture_normal = ExtResource("6_r7l8j")
+texture_pressed = ExtResource("7_o8a8b")
+texture_hover = ExtResource("7_o8a8b")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Settings" parent="." unique_id=1610397580 instance=ExtResource("9_vfiib")]
+
+[connection signal="pressed" from="Continue" to="Continue" method="_on_pressed"]
+[connection signal="pressed" from="Start Menu" to="Start Menu" method="_on_pressed"]

@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://cs5uwvy2idrh0"]
+
+[ext_resource type="Texture2D" uid="uid://djksug1a1xjx3" path="res://Assets/Large Buttons/Large Buttons/Continue Button.png" id="2_6vr2p"]
+[ext_resource type="Texture2D" uid="uid://dfboi7v2gbvxd" path="res://Assets/MasterAudio.png" id="2_lhmql"]
+[ext_resource type="Texture2D" uid="uid://qc5n1d4x7lr0" path="res://Assets/Large Buttons/Colored Large Buttons/Continue  col_Button.png" id="3_f60ng"]
+[ext_resource type="Script" uid="uid://ca3finjjv0l5o" path="res://Scripts/continue.gd" id="4_bismi"]
+[ext_resource type="Texture2D" uid="uid://dwebou5rhn2th" path="res://Assets/Large Buttons/Large Buttons/Exit Button.png" id="5_rgw85"]
+[ext_resource type="Texture2D" uid="uid://bym1xrsvsa0h5" path="res://Assets/Large Buttons/Colored Large Buttons/Exit  col_Button.png" id="6_l7vst"]
+[ext_resource type="Script" uid="uid://cbu0sw4b578m1" path="res://Scripts/ButtonExit.gd" id="7_6vr2p"]
+
+[node name="Settings" type="CanvasLayer" unique_id=1610397580]
+
+[node name="Panel" type="Panel" parent="." unique_id=201938502]
+offset_right = 652.0
+offset_bottom = 495.0
+
+[node name="HSlider" type="HSlider" parent="." unique_id=1907478451]
+offset_left = -5.0
+offset_top = -37.0
+offset_right = 487.0
+offset_bottom = 129.0
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1349489337]
+offset_left = 487.99997
+offset_top = 35.00001
+offset_right = 1289.0
+offset_bottom = 169.00002
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_lhmql")
+stretch_mode = 5
+
+[node name="Continue" type="TextureButton" parent="." unique_id=1394645804]
+offset_left = 467.0
+offset_top = 391.0
+offset_right = 650.0
+offset_bottom = 536.0
+texture_normal = ExtResource("2_6vr2p")
+texture_pressed = ExtResource("3_f60ng")
+texture_hover = ExtResource("3_f60ng")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("4_bismi")
+
+[node name="Exit" type="TextureButton" parent="." unique_id=2034417080]
+offset_left = 507.0
+offset_top = 391.0
+offset_right = 661.0
+offset_bottom = 436.0
+texture_normal = ExtResource("5_rgw85")
+texture_pressed = ExtResource("6_l7vst")
+texture_hover = ExtResource("6_l7vst")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("7_6vr2p")
+
+[connection signal="pressed" from="Continue" to="Continue" method="_on_pressed"]
+[connection signal="pressed" from="Exit" to="Exit" method="_on_pressed"]
