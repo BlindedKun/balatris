@@ -33,6 +33,6 @@ offset_top = 395.0
 offset_right = 542.0
 offset_bottom = 480.0
 theme_override_font_sizes/font_size = 48
-text = "try again dumbass"
+text = "try again pervert"
 
 [connection signal="pressed" from="Retry" to="." method="_on_retry_pressed"]

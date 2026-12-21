@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://d18ljbkmmce5e"]
+
+[ext_resource type="Texture2D" uid="uid://djksug1a1xjx3" path="res://Assets/Large Buttons/Large Buttons/Continue Button.png" id="1_l5sol"]
+[ext_resource type="Texture2D" uid="uid://qc5n1d4x7lr0" path="res://Assets/Large Buttons/Colored Large Buttons/Continue  col_Button.png" id="2_awi1s"]
+[ext_resource type="Texture2D" uid="uid://crhqaf303m5lm" path="res://Assets/Large Buttons/Colored Large Buttons/Menu  col_Button.png" id="3_bwc64"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_a00f1"]
+load_path = "res://.godot/imported/Menu Button.png-c89f8f5542d3fef21b774e01653938c0.ctex"
+
+[node name="Win Screen" type="CanvasLayer" unique_id=664942441]
+
+[node name="Panel" type="Panel" parent="." unique_id=177685553]
+offset_right = 562.0
+offset_bottom = 377.0
+
+[node name="Label" type="Label" parent="." unique_id=737678514]
+offset_left = 131.0
+offset_top = 29.0
+offset_right = 408.0
+offset_bottom = 111.0
+text = "w win 
+always believed in you bro"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Next Level" type="TextureButton" parent="." unique_id=1999846869]
+offset_left = -117.0
+offset_top = 194.0
+offset_right = 141.0
+offset_bottom = 239.0
+scale = Vector2(1.9, 1)
+texture_normal = ExtResource("1_l5sol")
+texture_pressed = ExtResource("2_awi1s")
+texture_hover = ExtResource("2_awi1s")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Menu" type="TextureButton" parent="." unique_id=1755469456]
+offset_left = 257.0
+offset_top = 196.0
+offset_right = 862.0
+offset_bottom = 396.0
+scale = Vector2(0.5, 0.2)
+texture_normal = SubResource("CompressedTexture2D_a00f1")
+texture_pressed = ExtResource("3_bwc64")
+texture_hover = ExtResource("3_bwc64")
+ignore_texture_size = true
+stretch_mode = 5

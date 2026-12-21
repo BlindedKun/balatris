@@ -68,15 +68,18 @@ var current_position: Vector2i
 var fall_timer: float = 1
 var fall_interval: float = 1
 var fast_fall_multiplier: float = 10.0
-
+var arr = [450, 700, 1250]
 var current_tetromino_type: Array
 var next_tetromino_type: Array
 var rotation_index: int = 0
 var active_tetromino: Array = []
 
+
+
+
 #score system huzzah
 var score: int
-const CLEAR_REWARD: int = 150 
+var CLEAR_REWARD: int = 500 
 var is_game_running: bool
 var tile_id: int = 0
 var piece_atlas:Vector2i
@@ -201,6 +204,11 @@ func check_rows() -> void:
 			$GameHUD/ScoreLabel.text = \"Score:\"+str(score)
 		else:
 			row -= 1
+		Score_reached()
+
+func Score_reached():
+	if score >= arr[Global.Level] and is_inside_tree():
+		get_tree().change_scene_to_file.call_deferred(\"res://Scenes/win_screen.tscn\")
 
 func shift_rows(row) -> void:
 	var atlas: Vector2i
@@ -245,6 +253,7 @@ func is_within_bounds(pos: Vector2i) -> bool:
 	
 	var tile_id=board_layer.get_cell_source_id(pos)
 	return tile_id == -1
+
 
 
 func is_game_over() -> void:
