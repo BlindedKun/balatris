@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://uckq5w2qgfvu"]
 
 [ext_resource type="Texture2D" uid="uid://djksug1a1xjx3" path="res://Assets/Large Buttons/Large Buttons/Continue Button.png" id="1_0pswh"]
+[ext_resource type="Script" uid="uid://dj2w1ayrjij4y" path="res://Scripts/start_menu.gd" id="1_vfiib"]
 [ext_resource type="Texture2D" uid="uid://qc5n1d4x7lr0" path="res://Assets/Large Buttons/Colored Large Buttons/Continue  col_Button.png" id="2_54e2h"]
 [ext_resource type="Script" uid="uid://ca3finjjv0l5o" path="res://Scripts/continue.gd" id="3_54e2h"]
 [ext_resource type="Texture2D" uid="uid://rt40bsg56wgq" path="res://Assets/Large Buttons/Large Buttons/Menu Button.png" id="3_vfiib"]
@@ -12,6 +13,7 @@
 
 [node name="Pause" type="CanvasLayer" unique_id=505207902]
 process_mode = 2
+script = ExtResource("1_vfiib")
 
 [node name="Panel" type="Panel" parent="." unique_id=1143043210]
 offset_right = 648.0
@@ -56,3 +58,4 @@ stretch_mode = 5
 
 [connection signal="pressed" from="Continue" to="Continue" method="_on_pressed"]
 [connection signal="pressed" from="Start Menu" to="Start Menu" method="_on_pressed"]
+[connection signal="pressed" from="SettingsButton" to="." method="_on_settings_button_pressed"]

@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bn5wap1tv6mvw"]
 
+[ext_resource type="Script" uid="uid://dj2w1ayrjij4y" path="res://Scripts/start_menu.gd" id="1_rpttd"]
 [ext_resource type="Texture2D" uid="uid://dxodj8r3pslls" path="res://Assets/Large Buttons/Large Buttons/New game Button.png" id="1_ru7em"]
 [ext_resource type="Texture2D" uid="uid://d3h8q2jjn033c" path="res://Assets/Large Buttons/Colored Large Buttons/New Game  col_Button.png" id="2_77ila"]
 [ext_resource type="Script" uid="uid://bg156r7gbqqk4" path="res://Scripts/start.gd" id="3_00l4x"]
@@ -15,6 +16,7 @@
 
 [node name="Start Menu" type="CanvasLayer" unique_id=995066647]
 process_mode = 3
+script = ExtResource("1_rpttd")
 
 [node name="Panel" type="Panel" parent="." unique_id=1460068520]
 offset_right = 653.0
@@ -81,6 +83,8 @@ script = ExtResource("10_77ila")
 [node name="Settings" parent="." unique_id=1610397580 instance=ExtResource("12_7vuks")]
 
 [connection signal="pressed" from="Start" to="Start" method="_on_pressed"]
+[connection signal="pressed" from="SettingsButton" to="." method="_on_settings_button_pressed"]
 [connection signal="pressed" from="SettingsButton" to="SettingsButton" method="_on_pressed"]
+[connection signal="pressed" from="Exit" to="." method="_on_exit_pressed"]
 [connection signal="pressed" from="Exit" to="Start" method="_on_exit_pressed"]
 [connection signal="pressed" from="Exit" to="Exit" method="_on_pressed"]
