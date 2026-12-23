@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://cs5uwvy2idrh0"]
 
-[ext_resource type="Texture2D" uid="uid://djksug1a1xjx3" path="res://Assets/Large Buttons/Large Buttons/Continue Button.png" id="2_6vr2p"]
+[ext_resource type="Texture2D" uid="uid://b36g6sjmii662" path="res://Assets/Large Buttons/Large Buttons/Back Button.png" id="2_6vr2p"]
 [ext_resource type="Texture2D" uid="uid://dfboi7v2gbvxd" path="res://Assets/MasterAudio.png" id="2_lhmql"]
-[ext_resource type="Texture2D" uid="uid://qc5n1d4x7lr0" path="res://Assets/Large Buttons/Colored Large Buttons/Continue  col_Button.png" id="3_f60ng"]
-[ext_resource type="Script" uid="uid://ca3finjjv0l5o" path="res://Scripts/continue.gd" id="4_bismi"]
+[ext_resource type="Texture2D" uid="uid://d1ntly822n63t" path="res://Assets/Large Buttons/Colored Large Buttons/Back  col_Button.png" id="3_f60ng"]
+[ext_resource type="Script" uid="uid://d0gkgc43478yy" path="res://Scripts/continueSettings.gd" id="4_6vr2p"]
 [ext_resource type="Texture2D" uid="uid://dwebou5rhn2th" path="res://Assets/Large Buttons/Large Buttons/Exit Button.png" id="5_rgw85"]
 [ext_resource type="Texture2D" uid="uid://bym1xrsvsa0h5" path="res://Assets/Large Buttons/Colored Large Buttons/Exit  col_Button.png" id="6_l7vst"]
-[ext_resource type="Script" uid="uid://cbu0sw4b578m1" path="res://Scripts/ButtonExit.gd" id="7_6vr2p"]
+[ext_resource type="Script" uid="uid://bnhd1txk3u6si" path="res://Scripts/menu.gd" id="7_f60ng"]
 
 [node name="Settings" type="CanvasLayer" unique_id=1610397580]
 
@@ -39,7 +39,7 @@ texture_pressed = ExtResource("3_f60ng")
 texture_hover = ExtResource("3_f60ng")
 ignore_texture_size = true
 stretch_mode = 5
-script = ExtResource("4_bismi")
+script = ExtResource("4_6vr2p")
 
 [node name="Exit" type="TextureButton" parent="." unique_id=2034417080]
 offset_left = 507.0
@@ -51,7 +51,7 @@ texture_pressed = ExtResource("6_l7vst")
 texture_hover = ExtResource("6_l7vst")
 ignore_texture_size = true
 stretch_mode = 5
-script = ExtResource("7_6vr2p")
+script = ExtResource("7_f60ng")
 
 [connection signal="pressed" from="Continue" to="Continue" method="_on_pressed"]
 [connection signal="pressed" from="Exit" to="Exit" method="_on_pressed"]

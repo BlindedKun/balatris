@@ -6,9 +6,9 @@
 [ext_resource type="Script" uid="uid://bg156r7gbqqk4" path="res://Scripts/start.gd" id="3_00l4x"]
 [ext_resource type="Texture2D" uid="uid://b6i1gfnih7blw" path="res://Assets/Large Buttons/Large Buttons/Settings Button.png" id="4_7vuks"]
 [ext_resource type="Texture2D" uid="uid://hfiyvfw32js5" path="res://Assets/Large Buttons/Colored Large Buttons/Settings  col_Button.png" id="5_rpttd"]
-[ext_resource type="Script" uid="uid://x60leemnirkx" path="res://Scripts/settings.gd" id="6_00l4x"]
 [ext_resource type="Texture2D" uid="uid://brb12h4nrlfbg" path="res://Assets/Large Buttons/Large Buttons/Load Button.png" id="6_slhe1"]
 [ext_resource type="Texture2D" uid="uid://cjhdm4mpm1akx" path="res://Assets/Large Buttons/Colored Large Buttons/Load  col_Button.png" id="7_qnxl2"]
+[ext_resource type="Script" uid="uid://ca3finjjv0l5o" path="res://Scripts/continue.gd" id="7_rpttd"]
 [ext_resource type="Texture2D" uid="uid://dwebou5rhn2th" path="res://Assets/Large Buttons/Large Buttons/Exit Button.png" id="8_1u5ka"]
 [ext_resource type="Texture2D" uid="uid://bym1xrsvsa0h5" path="res://Assets/Large Buttons/Colored Large Buttons/Exit  col_Button.png" id="9_jfkjl"]
 [ext_resource type="Script" uid="uid://0qt672y0ssyq" path="res://Scripts/exit.gd" id="10_77ila"]
@@ -55,7 +55,7 @@ texture_pressed = ExtResource("5_rpttd")
 texture_hover = ExtResource("5_rpttd")
 ignore_texture_size = true
 stretch_mode = 5
-script = ExtResource("6_00l4x")
+script = ExtResource("7_rpttd")
 
 [node name="Continue" type="TextureButton" parent="." unique_id=1508652946]
 offset_left = 226.0
