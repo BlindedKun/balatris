@@ -92,9 +92,42 @@ var next_piece_atlas:Vector2i
 
 func _ready() -> void:
 	start_new_game()
-	score = SaveLoad.score
-	$GameHUD/ScoreLabel.text = \"Score:\" + str(score)
+	if SaveLoad.should_load:
+		apply_state(SaveLoad.state)
+		SaveLoad.should_load = false
 
+func get_state() -> Dictionary:
+	var cells = {}
+	for x in range(1, COLS + 1):
+		for y in range(1, ROWS + 1):
+			var atlas = board_layer.get_cell_atlas_coords(Vector2i(x, y))
+			if atlas != Vector2i(-1, -1):
+				cells[Vector2i(x, y)] = atlas
+	return {
+		\"score\": score, \"level\": Global.level, \"cells\": cells,
+		\"current\": piece_atlas.x, \"next\": next_piece_atlas.x,
+		\"position\": current_position, \"rotation\": rotation_index,
+		\"bag\": tetrominoes.map(func(t): return all_tetrominoes.find(t))
+	}
+
+func apply_state(s: Dictionary) -> void:
+	clear_tetromino()
+	clear_next_tetromino_preview()
+	score = s.score
+	Global.level = s.level
+	$GameHUD/ScoreLabel.text = \"Score:\" + str(score)
+	for cell in s.cells:
+		board_layer.set_cell(cell, tile_id, s.cells[cell])
+	piece_atlas = Vector2i(s.current, 0)
+	next_piece_atlas = Vector2i(s.next, 0)
+	current_tetromino_type = all_tetrominoes[s.current]
+	next_tetromino_type = all_tetrominoes[s.next]
+	tetrominoes = s.bag.map(func(i): return all_tetrominoes[i])
+	rotation_index = s.rotation
+	current_position = s.position
+	active_tetromino = current_tetromino_type[rotation_index]
+	render_tetromino(active_tetromino, current_position, piece_atlas)
+	render_tetromino(next_tetromino_type[0], Vector2i(15, 6), next_piece_atlas)
 func start_new_game() -> void:
 	$Pause.hide()
 	get_tree().paused = false

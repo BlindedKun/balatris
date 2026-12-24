@@ -91,3 +91,5 @@ script = ExtResource("10_77ila")
 [connection signal="pressed" from="Exit" to="." method="_on_exit_pressed"]
 [connection signal="pressed" from="Exit" to="Start" method="_on_exit_pressed"]
 [connection signal="pressed" from="Exit" to="Exit" method="_on_pressed"]
+
+[editable path="Settings"]

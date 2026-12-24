@@ -6,3 +6,4 @@ func _ready() -> void:
 
 func _on_settings_button_pressed() -> void:
 	$Settings.show()
+	$Settings/Back.hide()
