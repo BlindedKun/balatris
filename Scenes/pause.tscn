@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://hfiyvfw32js5" path="res://Assets/Large Buttons/Colored Large Buttons/Settings  col_Button.png" id="7_o8a8b"]
 [ext_resource type="PackedScene" uid="uid://cs5uwvy2idrh0" path="res://Scenes/settings.tscn" id="9_vfiib"]
 [ext_resource type="Texture2D" uid="uid://bxhixc16ijrgf" path="res://Assets/caca.png" id="10_2vhw8"]
+[ext_resource type="Script" uid="uid://caqeu6jxmefa4" path="res://Scripts/savebutton.gd" id="11_r7l8j"]
 
 [node name="Pause" type="CanvasLayer" unique_id=505207902]
 process_mode = 2
@@ -59,13 +60,15 @@ stretch_mode = 5
 offset_left = 150.0
 offset_top = 411.0
 offset_right = 423.0
-offset_bottom = 476.0
+offset_bottom = 486.0
 texture_normal = ExtResource("10_2vhw8")
 ignore_texture_size = true
 stretch_mode = 5
+script = ExtResource("11_r7l8j")
 
 [node name="Settings" parent="." unique_id=1610397580 instance=ExtResource("9_vfiib")]
 
 [connection signal="pressed" from="Continue" to="Continue" method="_on_pressed"]
 [connection signal="pressed" from="Start Menu" to="Start Menu" method="_on_pressed"]
 [connection signal="pressed" from="SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="Save" to="Save" method="_on_pressed"]

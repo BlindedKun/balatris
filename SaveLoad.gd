@@ -1,5 +1,6 @@
 extends Node
 const FILE_PATH: String ="user://SaveFileName.json"
+var score: int = 0
 
 var save_data:Dictionary= {
 	"myvalue": 0.0
