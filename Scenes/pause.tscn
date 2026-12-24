@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://b6i1gfnih7blw" path="res://Assets/Large Buttons/Large Buttons/Settings Button.png" id="6_r7l8j"]
 [ext_resource type="Texture2D" uid="uid://hfiyvfw32js5" path="res://Assets/Large Buttons/Colored Large Buttons/Settings  col_Button.png" id="7_o8a8b"]
 [ext_resource type="PackedScene" uid="uid://cs5uwvy2idrh0" path="res://Scenes/settings.tscn" id="9_vfiib"]
+[ext_resource type="Texture2D" uid="uid://bxhixc16ijrgf" path="res://Assets/caca.png" id="10_2vhw8"]
 
 [node name="Pause" type="CanvasLayer" unique_id=505207902]
 process_mode = 2
@@ -44,13 +45,22 @@ stretch_mode = 5
 script = ExtResource("5_2vhw8")
 
 [node name="SettingsButton" type="TextureButton" parent="." unique_id=1142881662]
-offset_left = 180.0
-offset_top = 307.0
-offset_right = 413.0
-offset_bottom = 412.0
+offset_left = 183.0
+offset_top = 293.0
+offset_right = 416.0
+offset_bottom = 398.0
 texture_normal = ExtResource("6_r7l8j")
 texture_pressed = ExtResource("7_o8a8b")
 texture_hover = ExtResource("7_o8a8b")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Save" type="TextureButton" parent="." unique_id=1679523429]
+offset_left = 150.0
+offset_top = 411.0
+offset_right = 423.0
+offset_bottom = 476.0
+texture_normal = ExtResource("10_2vhw8")
 ignore_texture_size = true
 stretch_mode = 5
 
