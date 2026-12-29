@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cmqlvn2utvig5"]
+
+[ext_resource type="Texture2D" uid="uid://b5b724d3gciep" path="res://Assets/Buy Button.png" id="3_3ps1r"]
+[ext_resource type="Texture2D" uid="uid://cdiqsb48rmfrr" path="res://Assets/Buy Button(RED).png" id="4_ymrm4"]
+
+[node name="Shop" type="Panel" unique_id=400256413]
+offset_right = 654.0
+offset_bottom = 525.0
+
+[node name="BuyButton" type="TextureButton" parent="." unique_id=684542471]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 182.99997
+offset_right = 41.0
+offset_bottom = 202.99997
+scale = Vector2(3.9, 3.9)
+texture_normal = ExtResource("3_3ps1r")
+texture_pressed = ExtResource("4_ymrm4")
+texture_hover = ExtResource("4_ymrm4")
+ignore_texture_size = true
+stretch_mode = 5

@@ -37,3 +37,5 @@ texture_hover = ExtResource("2_h1acn")
 ignore_texture_size = true
 stretch_mode = 5
 script = ExtResource("3_h1acn")
+
+[connection signal="pressed" from="Play" to="Play" method="_on_pressed"]
