@@ -7,6 +7,7 @@
 
 [sub_resource type="GDScript" id="GDScript_nhyy2"]
 script/source = "extends Node2D
+# this section by MAKKA on yt vid link: https://www.youtube.com/watch?v=VOdu9tnyAwk
 
 var i_tetromino: Array = [
 	[Vector2i(0, 1), Vector2i(1, 1), Vector2i(2, 1), Vector2i(3, 1)], # 0 degrees

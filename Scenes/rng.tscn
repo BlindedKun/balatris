@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dol6p2vpbd3sm"]
+
+[ext_resource type="Script" uid="uid://cdqsijaynvq8n" path="res://Scripts/RNG.gd" id="1_gihui"]
+
+[node name="RNG" type="Node" unique_id=586888407]
+script = ExtResource("1_gihui")

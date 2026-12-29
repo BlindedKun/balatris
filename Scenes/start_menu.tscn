@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bn5wap1tv6mvw"]
 
-[ext_resource type="Script" uid="uid://dj2w1ayrjij4y" path="res://Scripts/start_menu.gd" id="1_rpttd"]
+[ext_resource type="Script" uid="uid://dj2w1ayrjij4y" path="res://Scripts/Menus/start_menu.gd" id="1_rpttd"]
 [ext_resource type="Texture2D" uid="uid://dxodj8r3pslls" path="res://Assets/Large Buttons/Large Buttons/New game Button.png" id="1_ru7em"]
 [ext_resource type="Texture2D" uid="uid://d3h8q2jjn033c" path="res://Assets/Large Buttons/Colored Large Buttons/New Game  col_Button.png" id="2_77ila"]
 [ext_resource type="Script" uid="uid://bg156r7gbqqk4" path="res://Scripts/start.gd" id="3_00l4x"]
@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://hfiyvfw32js5" path="res://Assets/Large Buttons/Colored Large Buttons/Settings  col_Button.png" id="5_rpttd"]
 [ext_resource type="Texture2D" uid="uid://brb12h4nrlfbg" path="res://Assets/Large Buttons/Large Buttons/Load Button.png" id="6_slhe1"]
 [ext_resource type="Texture2D" uid="uid://cjhdm4mpm1akx" path="res://Assets/Large Buttons/Colored Large Buttons/Load  col_Button.png" id="7_qnxl2"]
-[ext_resource type="Script" uid="uid://ca3finjjv0l5o" path="res://Scripts/continue.gd" id="7_rpttd"]
+[ext_resource type="Script" uid="uid://ca3finjjv0l5o" path="res://Scripts/Menus/continue.gd" id="7_rpttd"]
 [ext_resource type="Texture2D" uid="uid://dwebou5rhn2th" path="res://Assets/Large Buttons/Large Buttons/Exit Button.png" id="8_1u5ka"]
 [ext_resource type="Texture2D" uid="uid://bym1xrsvsa0h5" path="res://Assets/Large Buttons/Colored Large Buttons/Exit  col_Button.png" id="9_jfkjl"]
 [ext_resource type="Script" uid="uid://0qt672y0ssyq" path="res://Scripts/exit.gd" id="10_77ila"]
