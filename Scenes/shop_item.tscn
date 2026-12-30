@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://bdcnra07mtr8p"]
+
+[ext_resource type="Texture2D" uid="uid://xppwh0jw71pj" path="res://Balatro/BlueJoker.png" id="1_wmysf"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fdj0q"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.01992563, 0.019925637, 0.019925607, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 21
+
+[node name="ShopItem" type="PanelContainer" unique_id=1385579699]
+theme_override_styles/panel = SubResource("StyleBoxFlat_fdj0q")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=82830538]
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1967686440]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer" unique_id=482311178]
+custom_minimum_size = Vector2(100, 120)
+layout_mode = 2
+texture = ExtResource("1_wmysf")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=306447909]
+layout_mode = 2
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 20
+text = "test"
+horizontal_alignment = 1
