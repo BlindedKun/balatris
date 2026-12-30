@@ -44,15 +44,17 @@ layout_mode = 2
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1910711154]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 349.0
+offset_top = 62.0
+offset_right = 765.0
+offset_bottom = 372.0
 
 [node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=87595565]
 layout_mode = 2
-theme_override_constants/margin_left = 25
-theme_override_constants/margin_top = 25
-theme_override_constants/margin_right = 25
-theme_override_constants/margin_bottom = 25
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
 
 [node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=1809220839]
 layout_mode = 2
