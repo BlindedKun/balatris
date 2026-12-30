@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cmqlvn2utvig5"]
 
 [ext_resource type="Texture2D" uid="uid://b5b724d3gciep" path="res://Assets/Buy Button.png" id="3_3ps1r"]
+[ext_resource type="Texture2D" uid="uid://cep1wgw2eeidm" path="res://myson.png" id="3_io27d"]
 [ext_resource type="Texture2D" uid="uid://cdiqsb48rmfrr" path="res://Assets/Buy Button(RED).png" id="4_ymrm4"]
 
 [node name="Shop" type="Panel" unique_id=400256413]
@@ -19,3 +20,12 @@ texture_pressed = ExtResource("4_ymrm4")
 texture_hover = ExtResource("4_ymrm4")
 ignore_texture_size = true
 stretch_mode = 5
+
+[node name="RerollButton" type="TextureButton" parent="." unique_id=1713283883]
+layout_mode = 0
+offset_left = -0.99999976
+offset_top = 255.00003
+offset_right = 31.0
+offset_bottom = 271.00003
+scale = Vector2(5, 5)
+texture_normal = ExtResource("3_io27d")
