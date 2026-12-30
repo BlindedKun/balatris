@@ -343,12 +343,32 @@ tile_size = Vector2i(32, 32)
 sources/0 = SubResource("TileSetAtlasSource_m8x5s")
 
 [node name="Node2D" type="Node2D" unique_id=2084877460]
+position = Vector2(652, 178)
 script = SubResource("GDScript_nhyy2")
 
 [node name="GameOver" parent="." unique_id=890174048 instance=ExtResource("3_8gbba")]
 unique_name_in_owner = true
+visible = false
 
 [node name="GameHUD" parent="." unique_id=199949625 instance=ExtResource("1_bo1nx")]
+
+[node name="Panel" parent="GameHUD" index="0" unique_id=1886836910]
+offset_left = 1084.0
+offset_top = 322.0
+offset_right = 1284.0
+offset_bottom = 472.0
+
+[node name="Label" parent="GameHUD" index="1" unique_id=409148019]
+offset_left = 1084.0
+offset_top = 261.0
+offset_right = 1284.0
+offset_bottom = 306.0
+
+[node name="ScoreLabel" parent="GameHUD" index="2" unique_id=114457057]
+offset_left = 1084.0
+offset_top = 472.0
+offset_right = 1259.0
+offset_bottom = 517.0
 
 [node name="Board" type="TileMapLayer" parent="." unique_id=1510718787]
 tile_map_data = PackedByteArray("AAAAAAAAAAAHAAAAAAAAAAEAAAAHAAAAAAAAAAIAAAAHAAAAAAAAAAMAAAAHAAAAAAAAAAQAAAAHAAAAAAAAAAUAAAAHAAAAAAAAAAYAAAAHAAAAAAAAAAcAAAAHAAAAAAAAAAgAAAAHAAAAAAAAAAkAAAAHAAAAAAAAAAoAAAAHAAAAAAAAAAsAAAAHAAAAAAAAAAwAAAAHAAAAAAAAAA0AAAAHAAAAAAAAAA4AAAAHAAAAAAAAAA8AAAAHAAAAAAAAABAAAAAHAAAAAAAAABEAAAAHAAAAAAAAABIAAAAHAAAAAAAAABMAAAAHAAAAAAAAABQAAAAHAAAAAAAAABUAAAAHAAAAAAABAAAAAAAHAAAAAAABABUAAAAHAAAAAAACAAAAAAAHAAAAAAACABUAAAAHAAAAAAADAAAAAAAHAAAAAAADABUAAAAHAAAAAAAEAAAAAAAHAAAAAAAEABUAAAAHAAAAAAAFAAAAAAAHAAAAAAAFABUAAAAHAAAAAAAGAAAAAAAHAAAAAAAGABUAAAAHAAAAAAAHAAAAAAAHAAAAAAAHABUAAAAHAAAAAAAIAAAAAAAHAAAAAAAIABUAAAAHAAAAAAAJAAAAAAAHAAAAAAAJABUAAAAHAAAAAAAKAAAAAAAHAAAAAAAKABUAAAAHAAAAAAALAAAAAAAHAAAAAAALAAEAAAAHAAAAAAALAAIAAAAHAAAAAAALAAMAAAAHAAAAAAALAAQAAAAHAAAAAAALAAUAAAAHAAAAAAALAAYAAAAHAAAAAAALAAcAAAAHAAAAAAALAAgAAAAHAAAAAAALAAkAAAAHAAAAAAALAAoAAAAHAAAAAAALAAsAAAAHAAAAAAALAAwAAAAHAAAAAAALAA0AAAAHAAAAAAALAA4AAAAHAAAAAAALAA8AAAAHAAAAAAALABAAAAAHAAAAAAALABEAAAAHAAAAAAALABIAAAAHAAAAAAALABMAAAAHAAAAAAALABQAAAAHAAAAAAALABUAAAAHAAAAAAA=")
@@ -358,10 +378,18 @@ tile_set = SubResource("TileSet_bhunq")
 tile_set = SubResource("TileSet_m8x5s")
 
 [node name="Pause" parent="." unique_id=505207902 instance=ExtResource("4_jjvhh")]
+visible = false
+
+[node name="Settings" parent="Pause" index="5" unique_id=1610397580]
+visible = false
 
 [node name="CoinLabel" type="Label" parent="." unique_id=1746264073]
+visible = false
 offset_left = 523.0
 offset_top = 28.0
 offset_right = 647.0
 offset_bottom = 113.0
 script = ExtResource("5_kry3j")
+
+[editable path="GameHUD"]
+[editable path="Pause"]
