@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c1oo8ogl3biw4"
-path="res://.godot/imported/Sell Button.png-b814518fe79a7560c1bb4e5ce48ab12f.ctex"
+uid="uid://bxhixc16ijrgf"
+path="res://.godot/imported/caca.png-f542d242a78d15b4bb52dff526e8e726.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sell Button.png"
-dest_files=["res://.godot/imported/Sell Button.png-b814518fe79a7560c1bb4e5ce48ab12f.ctex"]
+source_file="res://Assets/Large Buttons/Large Buttons/caca.png"
+dest_files=["res://.godot/imported/caca.png-f542d242a78d15b4bb52dff526e8e726.ctex"]
 
 [params]
 

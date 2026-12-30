@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://df1bujgpqkiye"
-path="res://.godot/imported/Screenshot 2026-12-30 065334.png-b36d9a7e984fb4a69c6657cd58c388b7.ctex"
+uid="uid://056mo41e7f5r"
+path="res://.godot/imported/Menu Buttons sprite (BnW).png-13340b1412a68e7d86482cda844956e5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Screenshot 2026-12-30 065334.png"
-dest_files=["res://.godot/imported/Screenshot 2026-12-30 065334.png-b36d9a7e984fb4a69c6657cd58c388b7.ctex"]
+source_file="res://Assets/Large Buttons/Large Buttons/Menu Buttons sprite (BnW).png"
+dest_files=["res://.godot/imported/Menu Buttons sprite (BnW).png-13340b1412a68e7d86482cda844956e5.ctex"]
 
 [params]
 

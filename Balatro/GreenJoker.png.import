@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cep1wgw2eeidm"
-path="res://.godot/imported/myson.png-b626244b98eb6cf943253434f0a94aa1.ctex"
+uid="uid://cpo4a8cy78g1o"
+path="res://.godot/imported/GreenJoker.png-93a4d70b7b6251370620d5a430e717c8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://myson.png"
-dest_files=["res://.godot/imported/myson.png-b626244b98eb6cf943253434f0a94aa1.ctex"]
+source_file="res://Balatro/GreenJoker.png"
+dest_files=["res://.godot/imported/GreenJoker.png-93a4d70b7b6251370620d5a430e717c8.ctex"]
 
 [params]
 

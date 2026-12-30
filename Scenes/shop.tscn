@@ -1,12 +1,9 @@
 [gd_scene format=3 uid="uid://cmqlvn2utvig5"]
 
-[ext_resource type="Texture2D" uid="uid://b5b724d3gciep" path="res://Assets/Buy Button.png" id="3_3ps1r"]
-[ext_resource type="Texture2D" uid="uid://cep1wgw2eeidm" path="res://myson.png" id="3_io27d"]
-[ext_resource type="Texture2D" uid="uid://kedaer50d0e5" path="res://MySkn(Pressed)-0003.png" id="4_fdj0q"]
-[ext_resource type="Texture2D" uid="uid://cdiqsb48rmfrr" path="res://Assets/Buy Button(RED).png" id="4_ymrm4"]
-[ext_resource type="Texture2D" uid="uid://xppwh0jw71pj" path="res://Screenshot 2026-12-29 073021.png" id="5_ymrm4"]
-[ext_resource type="Texture2D" uid="uid://df1bujgpqkiye" path="res://Screenshot 2026-12-30 065334.png" id="6_s8dlv"]
-[ext_resource type="Texture2D" uid="uid://bi225qxdsx60i" path="res://Screenshot 2026-12-30 065505.png" id="7_tyrku"]
+[ext_resource type="Texture2D" uid="uid://b5b724d3gciep" path="res://Assets/Large Buttons/Large Buttons/Buy Button.png" id="3_3ps1r"]
+[ext_resource type="Texture2D" uid="uid://cep1wgw2eeidm" path="res://Assets/Large Buttons/Large Buttons/myson.png" id="3_io27d"]
+[ext_resource type="Texture2D" uid="uid://kedaer50d0e5" path="res://Assets/Large Buttons/Colored Large Buttons/Myson(Pressed)-0003.png" id="4_fdj0q"]
+[ext_resource type="Texture2D" uid="uid://cdiqsb48rmfrr" path="res://Assets/Large Buttons/Colored Large Buttons/Buy Button(RED).png" id="4_ymrm4"]
 
 [node name="Shop" type="Panel" unique_id=400256413]
 offset_right = 654.0
@@ -35,38 +32,3 @@ scale = Vector2(5, 5)
 texture_normal = ExtResource("3_io27d")
 texture_pressed = ExtResource("4_fdj0q")
 texture_hover = ExtResource("4_fdj0q")
-
-[node name="Screenshot20261229073021" type="Sprite2D" parent="." unique_id=298903847]
-position = Vector2(270, 147.99998)
-scale = Vector2(0.34355828, 0.28733033)
-texture = ExtResource("5_ymrm4")
-
-[node name="Screenshot20261229073022" type="Sprite2D" parent="." unique_id=716664620]
-position = Vector2(406.00003, 145)
-scale = Vector2(0.34355828, 0.28733033)
-texture = ExtResource("5_ymrm4")
-
-[node name="Screenshot20261229073023" type="Sprite2D" parent="." unique_id=1831122796]
-position = Vector2(546, 141)
-scale = Vector2(0.34355828, 0.28733033)
-texture = ExtResource("5_ymrm4")
-
-[node name="Screenshot20261230065334" type="Sprite2D" parent="." unique_id=1486736448]
-position = Vector2(535, 301)
-scale = Vector2(0.3043478, 0.26923078)
-texture = ExtResource("6_s8dlv")
-
-[node name="Screenshot20261230065335" type="Sprite2D" parent="." unique_id=290757624]
-position = Vector2(431, 299.00003)
-scale = Vector2(0.3043478, 0.26923078)
-texture = ExtResource("6_s8dlv")
-
-[node name="Screenshot20261230065336" type="Sprite2D" parent="." unique_id=54874072]
-position = Vector2(301, 295)
-scale = Vector2(0.3043478, 0.26923078)
-texture = ExtResource("6_s8dlv")
-
-[node name="Screenshot20261230065505" type="Sprite2D" parent="." unique_id=186773036]
-position = Vector2(81.125, 432.25)
-scale = Vector2(0.40331003, 0.31382978)
-texture = ExtResource("7_tyrku")

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c70sinplfvy4b"
-path="res://.godot/imported/Menu Buttons sprite (Colored).png-cd76d49f20ad85774180faacfbfda140.ctex"
+uid="uid://bi225qxdsx60i"
+path="res://.godot/imported/SeedMoney.png-5252bfdec5ebe193c14c5c2561eafd29.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Menu Buttons sprite (Colored).png"
-dest_files=["res://.godot/imported/Menu Buttons sprite (Colored).png-cd76d49f20ad85774180faacfbfda140.ctex"]
+source_file="res://Balatro/SeedMoney.png"
+dest_files=["res://.godot/imported/SeedMoney.png-5252bfdec5ebe193c14c5c2561eafd29.ctex"]
 
 [params]
 

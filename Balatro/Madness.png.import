@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bi225qxdsx60i"
-path="res://.godot/imported/Screenshot 2026-12-30 065505.png-765ae7bd658b58113717bea88af4e5ed.ctex"
+uid="uid://dajy0godqej32"
+path="res://.godot/imported/Madness.png-4e6c5b739cb1fae77eedebcda2e7b90c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Screenshot 2026-12-30 065505.png"
-dest_files=["res://.godot/imported/Screenshot 2026-12-30 065505.png-765ae7bd658b58113717bea88af4e5ed.ctex"]
+source_file="res://Balatro/Madness.png"
+dest_files=["res://.godot/imported/Madness.png-4e6c5b739cb1fae77eedebcda2e7b90c.ctex"]
 
 [params]
 

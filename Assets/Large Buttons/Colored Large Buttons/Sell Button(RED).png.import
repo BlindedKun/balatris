@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cdiqsb48rmfrr"
-path="res://.godot/imported/Buy Button(RED).png-ca938b3ec4e422f84dd121477144e7e5.ctex"
+uid="uid://b8holn5nd11wp"
+path="res://.godot/imported/Sell Button(RED).png-65fb9ed51c806e9ea78da233e42abbcf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Buy Button(RED).png"
-dest_files=["res://.godot/imported/Buy Button(RED).png-ca938b3ec4e422f84dd121477144e7e5.ctex"]
+source_file="res://Assets/Large Buttons/Colored Large Buttons/Sell Button(RED).png"
+dest_files=["res://.godot/imported/Sell Button(RED).png-65fb9ed51c806e9ea78da233e42abbcf.ctex"]
 
 [params]
 
