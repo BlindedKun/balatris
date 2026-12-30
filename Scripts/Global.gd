@@ -1,2 +1,3 @@
 extends Node2D
-var level := 0
+var coins: int = 0
+var level: int = 0

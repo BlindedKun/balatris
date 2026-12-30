@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bmmwkncbtm5lo" path="res://Assets/tetrominoes.png" id="2_8gbba"]
 [ext_resource type="PackedScene" uid="uid://o76qj8ip54cu" path="res://Scenes/game_over.tscn" id="3_8gbba"]
 [ext_resource type="PackedScene" uid="uid://uckq5w2qgfvu" path="res://Scenes/pause.tscn" id="4_jjvhh"]
+[ext_resource type="Script" uid="uid://b0wfd10qilg5g" path="res://Scripts/coin_label.gd" id="5_kry3j"]
 
 [sub_resource type="GDScript" id="GDScript_nhyy2"]
 script/source = "extends Node2D
@@ -75,13 +76,12 @@ var current_tetromino_type: Array
 var next_tetromino_type: Array
 var rotation_index: int = 0
 var active_tetromino: Array = []
-
-
+var coins
 
 
 #score system huzzah
 var score: int
-var CLEAR_REWARD: int = 200 
+var CLEAR_REWARD: int = 800 
 var is_game_running: bool
 var tile_id: int = 0
 var piece_atlas:Vector2i
@@ -244,10 +244,11 @@ func check_rows() -> void:
 			$GameHUD/ScoreLabel.text = \"Score:\"+str(score)
 		else:
 			row -= 1
-		Score_reached()
+	Score_reached()
 
 func Score_reached():
 	if score >= arr[Global.level] and is_inside_tree():
+		Global.coins += 5
 		get_tree().change_scene_to_file.call_deferred(\"res://Scenes/win_screen.tscn\")
 
 func shift_rows(row) -> void:
@@ -357,3 +358,10 @@ tile_set = SubResource("TileSet_bhunq")
 tile_set = SubResource("TileSet_m8x5s")
 
 [node name="Pause" parent="." unique_id=505207902 instance=ExtResource("4_jjvhh")]
+
+[node name="CoinLabel" type="Label" parent="." unique_id=1746264073]
+offset_left = 523.0
+offset_top = 28.0
+offset_right = 647.0
+offset_bottom = 113.0
+script = ExtResource("5_kry3j")

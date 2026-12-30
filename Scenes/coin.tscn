@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dgrw5xnvenhtq"]
+
+[ext_resource type="Texture2D" uid="uid://unvam1unrw44" path="res://Assets/coin.png" id="1_2qo34"]
+
+[node name="Coin" type="Sprite2D" unique_id=1095140977]
+position = Vector2(38, 33)
+scale = Vector2(4.5625, 4.1249995)
+texture = ExtResource("1_2qo34")
